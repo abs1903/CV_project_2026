@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\geometry{margin=1in}
+
+\title{DragGAN Qualitative Results Reproduction Report}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This report presents the qualitative reproduction results of DragGAN\footnote{Drag Your GAN: Interactive Point-based Manipulation on the Generative Image Manifold}, a method for interactive point-based manipulation on generative image manifolds. The experiments demonstrate the ability to manipulate images by dragging handle points to target positions while maintaining realistic image structure.
+
+\subsection{Method Overview}
+
+DragGAN enables interactive image editing through:
+\begin{itemize}
+    \item \textbf{Point-based manipulation}: Users specify handle points and their target positions
+    \item \textbf{Motion supervision}: Guides handle points toward targets
+    \item \textbf{Point tracking}: Updates handle point positions during optimization
+    \item \textbf{Latent space optimization}: Optimizes in the GAN's latent space (W or W+)
+\end{itemize}
+
+\section{Experimental Setup}
+
+We evaluated DragGAN on various pretrained StyleGAN2 models covering different domains:
+\begin{itemize}
+    \item Human faces (StyleGAN2-FFHQ, StyleGAN-Human)
+    \item Animals (dogs, lions, horses, elephants)
+    \item Different resolutions (256$\times$256, 512$\times$512, 1024$\times$1024)
+\end{itemize}
+
+\textbf{Parameters:}
+\begin{itemize}
+    \item Latent space: W+
+    \item Learning rate: 0.001
+    \item Motion lambda ($\lambda_{mask}$): 10
+    \item Iterations: 100
+    \item Feature layer index: 5
+\end{itemize}
+
+\section{Qualitative Results}
+
+\subsection{Face Editing}
+
+\subsubsection{Smile Generation}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan_human_v2_512_seed42_face_smile/seed0042_initial.png}
+        \caption{Initial + Input}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan_human_v2_512_seed42_face_smile/seed0042_iter001.png}
+        \caption{Iteration 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan_human_v2_512_seed42_face_smile/seed0042_final.png}
+        \caption{Final Result}
+    \end{subfigure}
+    \caption{Face smile editing on StyleGAN-Human (512$\times$512). The handle point (red) was dragged downward to create a smile.}
+\end{figure}
+
+\subsubsection{Eye Position Adjustment}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan_human_v2_512_seed43_face_eye/seed0043_initial.png}
+        \caption{Initial + Input}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan_human_v2_512_seed43_face_eye/seed0043_iter001.png}
+        \caption{Iteration 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan_human_v2_512_seed43_face_eye/seed0043_final.png}
+        \caption{Final Result}
+    \end{subfigure}
+    \caption{Eye position adjustment on StyleGAN-Human (512$\times$512). Both eyes were moved upward to change the gaze direction.}
+\end{figure}
+
+\subsection{Animal Pose Editing}
+
+\subsubsection{Dog Head Movement}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_dogs_1024_pytorch_seed45_dog_head/seed0045_initial.png}
+        \caption{Initial + Input}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_dogs_1024_pytorch_seed45_dog_head/seed0045_iter001.png}
+        \caption{Iteration 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_dogs_1024_pytorch_seed45_dog_head/seed0045_final.png}
+        \caption{Final Result}
+    \end{subfigure}
+    \caption{Dog head movement on StyleGAN2-Dogs (1024$\times$1024). The head was moved upward to change the pose.}
+\end{figure}
+
+\subsubsection{Lion Ear Movement}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_initial.png}
+        \caption{Initial}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_iter010.png}
+        \caption{Iter 10}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_iter050.png}
+        \caption{Iter 50}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_final.png}
+        \caption{Final}
+    \end{subfigure}
+    \caption{Lion ear movement on StyleGAN2-Lions (512$\times$512). Both ears were moved upward, showing gradual progression.}
+\end{figure}
+
+\subsubsection{Elephant Ear Movement}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_elephants_512_pytorch_seed47_cat_ear/seed0047_initial.png}
+        \caption{Initial + Input}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_elephants_512_pytorch_seed47_cat_ear/seed0047_iter001.png}
+        \caption{Iteration 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_elephants_512_pytorch_seed47_cat_ear/seed0047_final.png}
+        \caption{Final Result}
+    \end{subfigure}
+    \caption{Elephant ear movement on StyleGAN2-Elephants (512$\times$512).}
+\end{figure}
+
+\subsubsection{Horse Leg Movement}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_horses_256_pytorch_seed46_horse_leg/seed0046_initial.png}
+        \caption{Initial + Input}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_horses_256_pytorch_seed46_horse_leg/seed0046_iter001.png}
+        \caption{Iteration 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_horses_256_pytorch_seed46_horse_leg/seed0046_final.png}
+        \caption{Final Result}
+    \end{subfigure}
+    \caption{Horse leg movement on StyleGAN2-Horses (256$\times$256). The front leg was moved forward.}
+\end{figure}
+
+\subsection{Detailed Iteration Process}
+
+Figure~\ref{fig:iteration_detail} shows a detailed view of the optimization process for lion ear movement, demonstrating how the deformation gradually evolves over multiple iterations.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_initial.png}
+        \caption{Initial}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_iter010.png}
+        \caption{Iter 10}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_iter030.png}
+        \caption{Iter 30}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_iter050.png}
+        \caption{Iter 50}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.15\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{reproduction_results/stylegan2_lions_512_pytorch_seed47_cat_ear/seed0047_iter100.png}
+        \caption{Final}
+    \end{subfigure}
+    \caption{Detailed iteration process for lion ear movement, showing gradual deformation from initial state to final result.}
+    \label{fig:iteration_detail}
+\end{figure}
+
+\section{Observations}
+
+\begin{itemize}
+    \item \textbf{Realistic deformations}: DragGAN successfully deforms images while maintaining realistic structure and appearance
+    \item \textbf{Smooth transitions}: The optimization process produces smooth, gradual changes from initial to final state (see Figure~\ref{fig:iteration_detail})
+    \item \textbf{Multi-point control}: Multiple handle points can be manipulated simultaneously (e.g., both eyes, both ears)
+    \item \textbf{Cross-domain generalization}: The method works well across different domains (faces, animals) and resolutions (256$\times$256, 512$\times$512, 1024$\times$1024)
+    \item \textbf{Point tracking}: The red handle points (start positions) move toward blue target points during optimization, demonstrating effective point tracking
+    \item \textbf{Visual feedback}: The red and blue points with arrows provide clear visual indication of the intended manipulation direction
+\end{itemize}
+
+\section{Conclusion}
+
+The reproduced results demonstrate that DragGAN effectively enables interactive point-based image manipulation. The method successfully deforms images according to user-specified handle and target points while maintaining realistic appearance. The results are consistent with the original paper's claims and show the method's applicability across different domains and resolutions.
+
+\section*{References}
+
+\begin{enumerate}
+    \item Pan, X., Tewari, A., Leimk{\"u}hler, T., Liu, L., Meka, A., \& Theobalt, C. (2023). Drag Your GAN: Interactive Point-based Manipulation on the Generative Image Manifold. \textit{ACM SIGGRAPH 2023 Conference Proceedings}.
+\end{enumerate}
+
+\end{document}
