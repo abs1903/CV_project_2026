@@ -12,3 +12,5 @@
 *.webp
 *.svg
 *.ico
+*.zip
+DragDiffusion/drag_bench_evaluation/drag_bench_data/*
